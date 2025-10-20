@@ -4,9 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Profile Card | HNG Task</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/styles/style.css" />
+    <script src="/scripts/script.js"></script>
   </head>
   <body>
+    <script>
+      fetch('header.html')
+        .then(response => response.text())
+        .then(html => {
+          document.getElementById('header').innerHTML = html;
+        });
+    </script>
+    <!-- 🌐 Global Navigation -->
+    <nav id="header"></nav>
+
     <main>
       <article class="profile-card" data-testid="test-profile-card">
         <figure class="avatar-wrapper">
@@ -31,11 +42,15 @@
           </p>
 
           <p class="time">
-            Current Time (ms): 
+            Current Time (ms):
             <span id="time" data-testid="test-user-time"></span>
           </p>
 
-          <nav aria-label="Social Links" class="social-links" data-testid="test-user-social-links">
+          <nav
+            aria-label="Social Links"
+            class="social-links"
+            data-testid="test-user-social-links"
+          >
             <ul>
               <li>
                 <a
@@ -90,6 +105,12 @@
         </section>
       </article>
     </main>
+
+    <!-- 🌙 Footer -->
+    <footer>
+      © 2025 Omorugie Oyibotha | Built for HNG Internship
+    </footer>
+
     <script src="script.js"></script>
   </body>
 </html>

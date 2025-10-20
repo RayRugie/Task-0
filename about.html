@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me</title>
+  <link rel="stylesheet" href="styles/about.css" />
+</head>
+<body>
+  <nav id="header"></nav>
+  <main data-testid="test-about-page">
+    <section data-testid="test-about-bio">
+      <h2>Bio</h2>
+      <p>I’m Omorugie Oyibotha, a passionate full-stack developer with frontend focus currently interning with HNG...</p>
+    </section>
+
+    <section data-testid="test-about-goals">
+      <h2>Goals</h2>
+      <p>My goal in this program is to refine my frontend engineering skills and improve my teamwork...</p>
+    </section>
+
+    <section data-testid="test-about-confidence">
+      <h2>Areas of Low Confidence</h2>
+      <p>Sometimes, I hesitate in advanced backend configurations — but I’m learning fast.</p>
+    </section>
+
+    <section data-testid="test-about-future-note">
+      <h2>Note to Future Self</h2>
+      <p>Keep coding, stay curious, and never stop building.</p>
+    </section>
+
+    <section data-testid="test-about-extra">
+      <h2>Extra Thoughts</h2>
+      <p>This journey is a reminder that consistent effort always compounds into excellence.</p>
+    </section>
+  </main>
+
+      <!-- 🌙 Footer -->
+    <footer>
+      © 2025 Omorugie Oyibotha | Built for HNG Internship
+    </footer>
+    
+        <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(html => {
+            document.getElementById('header').innerHTML = html;
+            });
+    </script>
+</body>
+</html>

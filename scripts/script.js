@@ -1,3 +1,5 @@
+
+
 function updateTime() {
   const timeElement = document.getElementById("time");
   if (timeElement) {

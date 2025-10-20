@@ -1,91 +1,139 @@
-🪪 Profile Card — HNG-13 Internship Task stage-0
+# 🪪 HNG-13 Internship — Stage 1 (Task Continuation)
 
-A small, accessible, and responsive Profile Card built using semantic HTML, modern CSS, and vanilla JavaScript.
-This task fulfills the HNG Internship requirement for creating a profile component that meets specific accessibility and testing standards.
+This project builds on the **Stage 0 Profile Card** by expanding it into a **multi-page, accessible, and responsive mini-site**.
+It now includes a **Contact Us** page with form validation, an **About Me** page with reflections, and a shared **navigation header** that highlights the active page dynamically.
 
-📋 Features
+---
 
-✅ Fully semantic HTML (article, figure, section, nav, etc.)
+## 📋 Features
 
-✅ All elements include the required data-testid attributes for automated testing
+### 🧍‍♂️ Profile Card (Page 1)
 
-✅ Responsive design using Flexbox — stacks on mobile, side-by-side on desktop
+✅ Fully semantic HTML (`<article>`, `<figure>`, `<section>`, `<nav>`, etc.)
+✅ All required `data-testid` attributes for automated testing
+✅ Responsive layout with Flexbox (vertical on mobile → side-by-side on desktop)
+✅ Dynamic time display (`Date.now()`, updates every second)
+✅ Lazy-loaded avatar image with `alt` text
+✅ Keyboard-accessible social links with visible focus
+✅ Aesthetic dark theme and smooth hover effects
 
-✅ Dynamic current time displayed in milliseconds (Date.now())
+### ✉️ Contact Us (Page 2)
 
-✅ Avatar image with alt text and lazy loading for performance
+✅ Form fields with labels and ARIA associations
+✅ Validation rules:
 
-✅ Keyboard-accessible and focus-visible social links
+* All fields required
+* Email must be valid (`name@example.com`)
+* Message ≥ 10 characters
+  ✅ Error messages linked with `aria-describedby`
+  ✅ Success message after valid submission
+  ✅ Keyboard navigation and responsive layout
 
-✅ Clean, aesthetic layout with dark theme and modern typography
+### 🧠 About Me (Page 3)
 
-🧱 Project Structure
-project/
-│
-├── index.html      # Main HTML file (semantic + data-testid)
-├── style.css       # Responsive styling and layout
-└── script.js       # JavaScript for live time updates
+✅ Semantic sections with `data-testid` values:
 
-⚙️ Technologies Used
+* Bio → `test-about-bio`
+* Goals → `test-about-goals`
+* Low confidence → `test-about-confidence`
+* Future note → `test-about-future-note`
+* Extra thoughts → `test-about-extra`
+  ✅ Clean, readable typography and consistent styling
+  ✅ Accessible headings and structure
 
-HTML5 — Semantic and accessible markup
+### 🧭 Navigation Header (Component)
 
-CSS3 — Flexbox layout, modern styling, responsiveness
+✅ Shared header included on every page
+✅ Smooth hover and focus states
+✅ Accessible link structure and responsive design
 
-Vanilla JavaScript — For dynamic time updates
+---
 
-No frameworks or libraries — built entirely from scratch
-
-🧩 Accessibility & Testing
-
-Each visible element includes a unique data-testid for stable automated tests:
-
-Element	data-testid
-Root container	test-profile-card
-Name	test-user-name
-Bio	test-user-bio
-Current time	test-user-time
-Avatar image	test-user-avatar
-Social links container	test-user-social-links
-Individual social links	test-user-social-<network>
-Hobbies list	test-user-hobbies
-Dislikes list	test-user-dislikes
-🧠 Implementation Details
-
-The current time updates automatically every second using:
+## 🧱 Project Structure
 
 ```
+project/
+│
+├── index.html          # Profile Card (Stage 0)
+├── contact.html        # Contact Us (Stage 1)
+├── about.html          # About Me (Stage 1)
+├── header.js           # Handles active nav highlight
+├── script.js           # Live time update logic
+├── styles/
+│   └── style.css       # Shared responsive styling
+└── assets/
+    └── profilepic.jpg  # Avatar image
+```
+
+---
+
+## ⚙️ Technologies Used
+
+* **HTML5** — Semantic and accessible markup
+* **CSS3** — Flexbox layout, modern responsive design
+* **Vanilla JavaScript** — Dynamic updates and validation
+* **No frameworks** — Built completely from scratch
+
+---
+
+## 🧩 Accessibility & Testing
+
+Every visible element includes a unique `data-testid` for stable automated tests.
+
+| Element                | data-testid                  |
+| :--------------------- | :--------------------------- |
+| Root container         | `test-profile-card`          |
+| Name                   | `test-user-name`             |
+| Bio                    | `test-user-bio`              |
+| Current time           | `test-user-time`             |
+| Avatar image           | `test-user-avatar`           |
+| Social links container | `test-user-social-links`     |
+| Social link item       | `test-user-social-<network>` |
+| Hobbies list           | `test-user-hobbies`          |
+| Dislikes list          | `test-user-dislikes`         |
+| Contact form name      | `test-contact-name`          |
+| Contact form email     | `test-contact-email`         |
+| Contact form subject   | `test-contact-subject`       |
+| Contact form message   | `test-contact-message`       |
+| Contact form submit    | `test-contact-submit`        |
+| About bio              | `test-about-bio`             |
+| About goals            | `test-about-goals`           |
+| About confidence       | `test-about-confidence`      |
+| About future note      | `test-about-future-note`     |
+| About extra            | `test-about-extra`           |
+
+---
+
+## 🧠 Implementation Highlights
+
+Dynamic time updates automatically every second via:
+
+```javascript
 setInterval(() => {
   document.getElementById("time").textContent = Date.now();
 }, 1000);
 ```
 
+Form validation and navigation highlighting handled entirely with vanilla JS.
+Social links open safely in new tabs (`target="_blank"` + `rel="noopener noreferrer"`).
 
-Avatar supports both local and external image URLs.
+---
 
-Social links open in a new tab using target="_blank" and rel="noopener noreferrer".
+## 💅 Preview
+![alt text](image.png)
 
-Responsive behavior:
+---
 
-On small screens → stacked vertical layout
+## 🚀 How to Run
 
-On large screens → avatar on the left, details on the right
+1. Clone or download this repository
+2. Open the folder in VS Code (or any text editor)
+3. Launch a local server (e.g., Live Server extension)
+4. Navigate through **index.html**, **contact.html**, and **about.html**
 
-💅 Preview
+---
 
-<img width="1365" height="624" alt="image" src="https://github.com/user-attachments/assets/2830cf24-b2d4-4e2c-91f0-f2a0a812292c" />
+## 👤 Author
 
+**Omorugie Oyibotha**
 
-🚀 How to Run
-
-Clone or download this repository.
-
-Open the folder in VS Code or any text editor.
-
-Launch a local server (e.g. using Live Server extension).
-
-Open index.html in your browser.
-
-👤 Author
-
-Omorugie Oyibotha
